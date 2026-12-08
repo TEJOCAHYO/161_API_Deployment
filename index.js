@@ -1,4 +1,4 @@
-const express = require("express");
+﻿const express = require("express");
 const connectDatabase = require("./config/db");
 
 const app = express();
@@ -23,13 +23,18 @@ app.use(async (req, res, next) => {
     next();
   } catch (error) {
     console.error("Database initialization failed:", error.message);
-
     databasePromise = null;
 
     return res.status(500).json({
       message: "Database initialization failed.",
     });
   }
+});
+
+app.get("/", (req, res) => {
+  res.status(200).json({
+    message: "API_relasi is running",
+  });
 });
 
 app.use("/api", require("./routes/api"));
